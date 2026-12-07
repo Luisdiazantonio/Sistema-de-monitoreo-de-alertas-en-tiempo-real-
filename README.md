@@ -23,23 +23,48 @@ Antes de ejecutar el sistema, instala **Bash**, **GNU Awk (`gawk`)** y **Perl** 
   chmod +x monitor.sh parser.awk interfaz.pl
 
   ./monitor.sh
-´´´
 
-  ## Instalación de Lenguajes y Dependencias
+  ## Pruebas de alerta
   
-* **Probar nivel INFO (Tarjeta verde):**
+* **1. Alertas de Seguridad SSH (ALERTA — Amarillo)**
   ```bash
-  logger "sshd[1234]: Accepted password for luis from 192.168.1.50 port 22 ssh2"
-´´´
-* **Probar nivel ALERTA (Tarjeta amarilla):**
+  logger -t sshd "Failed password for root from 185.220.101.45 port 51234 ssh2"
+  ```
+  
   ```bash
-  logger "sshd[1234]: Failed password for invalid user admin from 203.0.113.45 port 54321 ssh2"
-´´´
-* **Probar nivel CRITICO (Tarjeta roja + pitido bell()):**
+  logger -t sshd "Invalid user administrador from 45.33.32.156 port 49812"
+  ```
+
   ```bash
-  logger "kernel: Out of memory: Killed process 9999 (chrome) total-vm:4096000kB"
-´´´
-* **Probar nivel CRITICO (Tarjeta roja + pitido bell()):**
+  logger -t sshd "pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.1.200 user=ubuntu"
+  ```
+
   ```bash
-  logger "kernel: EXT4-fs error (device sda1): No space left on device"
-´´´
+  for i in {1..5}; do logger -t sshd "Failed password for invalid user test$i from 203.0.113.99 port 4000$i ssh2"; sleep 0.5; done
+  ```
+
+* **Accesos SSH Exitosos (INFO — Verde)**
+  ```bash
+  logger -t sshd "Accepted password for luis from 192.168.1.15 port 54321 ssh2"
+  ```
+
+  ```bash
+  logger -t sshd "Accepted publickey for deploy from 10.0.0.25 port 60112 ssh2: RSA SHA256:xyz123"
+  ```
+
+  ```bash
+  logger -t sshd "pam_unix(sshd:session): session opened for user root(uid=0) by (uid=0)"
+  ```
+
+* **Alertas Críticas de Sistema (CRITICO — Rojo + Pitido)**
+  ```bash
+  logger -t kernel "Out of memory: Killed process 8432 (java) total-vm:4194304kB, anon-rss:2097152kB"
+  ```
+
+  ```bash
+  logger -t kernel "EXT4-fs error (device sda1): ext4_journal_check_start: No space left on device"
+  ```
+
+  ```bash
+  logger -t kernel "CPU0: Core temperature above threshold, cpu clock throttled (total events = 1)"
+  ```
