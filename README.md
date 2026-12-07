@@ -23,3 +23,23 @@ Antes de ejecutar el sistema, instala **Bash**, **GNU Awk (`gawk`)** y **Perl** 
   chmod +x monitor.sh parser.awk interfaz.pl
 
   ./monitor.sh
+´´´
+
+  ## Instalación de Lenguajes y Dependencias
+  
+* **Probar nivel INFO (Tarjeta verde):**
+  ```bash
+  logger "sshd[1234]: Accepted password for luis from 192.168.1.50 port 22 ssh2"
+´´´
+* **Probar nivel ALERTA (Tarjeta amarilla):**
+  ```bash
+  logger "sshd[1234]: Failed password for invalid user admin from 203.0.113.45 port 54321 ssh2"
+´´´
+* **Probar nivel CRITICO (Tarjeta roja + pitido bell()):**
+  ```bash
+  logger "kernel: Out of memory: Killed process 9999 (chrome) total-vm:4096000kB"
+´´´
+* **Probar nivel CRITICO (Tarjeta roja + pitido bell()):**
+  ```bash
+  logger "kernel: EXT4-fs error (device sda1): No space left on device"
+´´´
