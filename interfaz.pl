@@ -30,7 +30,7 @@ $header->Label(
     -fg   => "#38bdf8"
 )->pack();
 
-# --- CONTENEDOR DE PESTAÑAS (NOTEBOOK) ---
+# --- CONTENEDOR DE PESTAÑAS ---
 my $notebook = $mw->NoteBook(
     -background          => "#18181b",
     -foreground          => "#e4e4e7",
@@ -93,7 +93,7 @@ $tabla_proc->tagConfigure("PROC_WARN",   -foreground => "#facc15");
 $tabla_proc->tagConfigure("PROC_NORMAL", -foreground => "#cbd5e1");
 
 # ==============================================================================
-# RESUMEN Y DIAGNÓSTICO EJECUTIVO
+# RESUMEN Y DIAGNÓSTICO
 # ==============================================================================
 my $tab_resumen = $notebook->add(
     "resumen",
@@ -169,7 +169,7 @@ $mw->fileevent(\*STDIN, 'readable', sub {
             $tag = "INFO";
         }
 
-        # Contabilizar por categoría para la pestaña 3
+        # Contabilizar por categoría para RESUMEN Y DIAGNOSTICO
         my $cat_key = exists $por_categoria{uc($cat)} ? uc($cat) : "OTROS";
         $por_categoria{$cat_key}++;
 
@@ -211,7 +211,7 @@ sub actualizar_procesos {
     }
 }
 
-# --- SUBRUTINA PARA ACTUALIZAR EL RESUMEN EJECUTIVO (PESTAÑA 3) ---
+# --- SUBRUTINA PARA ACTUALIZAR EL RESUMEN ---
 sub actualizar_resumen {
     $texto_resumen->delete("1.0", "end");
 

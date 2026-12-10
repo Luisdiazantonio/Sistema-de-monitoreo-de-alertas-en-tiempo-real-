@@ -25,6 +25,9 @@ Antes de ejecutar el sistema, instala **Bash**, **GNU Awk (`gawk`)** y **Perl** 
   ./monitor.sh
 
   ## Pruebas de alerta
+
+
+## Ataques simulados
   
 * **1. Alertas de Seguridad SSH (ALERTA — Amarillo)**
   ```bash
@@ -68,3 +71,59 @@ Antes de ejecutar el sistema, instala **Bash**, **GNU Awk (`gawk`)** y **Perl** 
   ```bash
   logger -t kernel "CPU0: Core temperature above threshold, cpu clock throttled (total events = 1)"
   ```
+
+## Instalacion de ssh y ataques remotos
+
+  ```bash
+  sudo apt update
+  sudo apt install openssh-server -y
+  sudo systemctl enable --now ssh
+  ```
+  En caso de tener firewalld
+  ```bash
+  sudo ufw allow ssh
+  ```
+
+  Optener IP
+  ```bash
+  hostname -I
+  ```
+
+  * **Acceso fallido o exitoso (Cambiar usuario e IP)**
+    ```bash
+    ssh usuario_falso@192.168.1.45
+    ```
+
+  * **Alerta de RAM**
+    ```bash
+    logger -t kernel "Out of memory: Killed process 4120 (python3) total-vm:8192000kB, anon-rss:7500000kB"
+    ```
+
+    ```bash
+    logger -t systemd "httpd.service: Failed with result 'oom-kill'."
+    ```
+
+    ```bash
+    logger -t kernel "java: page allocation failure: order:0, mode:0x100cca(GFP_HIGHUSER_MOVABLE), Cannot allocate memory"
+    ```
+  * **Alertas de Almacenamiento y Disco**
+    ```bash
+    logger -t kernel "EXT4-fs error (device nvme0n1p2):   ext4_find_entry:1455: inode #2: comm bash: reading directory lblock 0"
+    ```
+
+    ```bash
+    logger -t kernel "blk_update_request: I/O error, dev sdb, sector 1048576 op 0x1:(WRITE)"
+    ```
+
+    ```bash
+    logger -t kernel "EXT4-fs (sda1): Remounting filesystem read-only"
+    ```
+  * **Alertas de Hardware y Kernel**
+    ```bash
+    logger -t kernel "mce: [Hardware Error]: Machine check events logged"
+    ```
+
+    ```bash
+    logger -t kernel "Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000009"
+    ```
+
